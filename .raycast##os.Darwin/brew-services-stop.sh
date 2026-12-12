@@ -20,4 +20,4 @@ if ! command -v brew &> /dev/null; then
   exit 1;
 fi
 
-brew services stop $1
+brew services stop "$1"

@@ -17,5 +17,5 @@
 # @raycast.authorURL https://github.com/hzb
 
 
-echo $1 | base64 --decode | pbcopy
+echo "$1" | base64 --decode | pbcopy
 echo "Copied to clipboard"

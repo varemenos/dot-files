@@ -1,19 +1,16 @@
 name: ShellCheck
 
-# Run this workflow every time a new commit pushed to your repository
+# Run this workflow every time a new commit is pushed to your repository
 on: push
 
 jobs:
   shellcheck:
-    name: Lint code base
+    name: Lint shell scripts
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
-      - name: ShellCheck
-        uses: ludeeus/action-shellcheck@1.1.0
-        with:
-          ignore: '.config/yadm/encrypt'
-          scandir: '.config/yadm'
-        env:
-          SHELLCHECK_OPTS: -e SC1090
+      - uses: actions/checkout@v4
+      - name: Lint yadm bootstrap scripts
+        run: cd .config/yadm && ./lint
+      - name: Lint Raycast scripts
+        run: shellcheck .raycast##os.Darwin/*.sh

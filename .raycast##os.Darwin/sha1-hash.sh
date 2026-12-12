@@ -17,5 +17,5 @@
 # @raycast.authorURL https://github.com/hzb
 
 
-echo -n $1 | shasum | tr -d '-' | pbcopy
+echo -n "$1" | shasum | tr -d '-' | pbcopy
 echo "Copied to clipboard"

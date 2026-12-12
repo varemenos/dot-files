@@ -3,9 +3,10 @@
 ## Installation instructions
 
 ```shell
-# first install yadm
-curl -fLo /usr/local/bin/yadm https://github.com/TheLocehiliosan/yadm/raw/master/yadm
-chmod a+x /usr/local/bin/yadm
+# first install yadm (via Homebrew on macOS, or standalone into ~/.local/bin)
+brew install yadm
+# or without Homebrew:
+# curl -fLo ~/.local/bin/yadm --create-dirs https://github.com/TheLocehiliosan/yadm/raw/master/yadm && chmod a+x ~/.local/bin/yadm
 
 # then use yadm to download, install and bootstrap the dot-files
 yadm clone --bootstrap git@github.com:varemenos/dot-files.git

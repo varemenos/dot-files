@@ -16,5 +16,5 @@
 # @raycast.author Bin Hua
 # @raycast.authorURL https://github.com/hzb
 
-echo $1 | base64 | pbcopy
+echo "$1" | base64 | pbcopy
 echo "Copied to clipboard"

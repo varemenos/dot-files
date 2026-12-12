@@ -17,5 +17,5 @@
 # @raycast.authorURL https://github.com/hzb
 
 
-echo -n $1 | md5 -r | pbcopy
+echo -n "$1" | md5 -r | pbcopy
 echo "Copied to clipboard"
