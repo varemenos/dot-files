@@ -14,3 +14,5 @@ jobs:
         run: cd .config/yadm && ./lint
       - name: Lint Raycast scripts
         run: shellcheck .raycast##os.Darwin/*.sh
+      - name: Lint shared shell env
+        run: shellcheck .config/shell/env.sh
