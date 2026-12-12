@@ -1,9 +1,15 @@
+# Interactive zsh configuration (env vars and PATH are loaded in ~/.zshenv).
 if command -v fnm >/dev/null 2>&1; then
-  eval "$(fnm env --log-level error --use-on-cd --version-file-strategy=recursive --resolve-engines --shell zsh)"
+  _fnm_state="${TMPDIR:-/tmp}/fnm-state"
+  mkdir -p "$_fnm_state"
+  eval "$(XDG_STATE_HOME="$_fnm_state" fnm env --log-level error --use-on-cd --version-file-strategy=recursive --resolve-engines --shell zsh)"
+  unset _fnm_state
+else
+  echo "you need to install fnm - https://github.com/Schniz/fnm?tab=readme-ov-file#installation"
 fi
 
-# pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in *":$PNPM_HOME:"*) ;; *) export PATH="$PNPM_HOME:$PATH" ;; esac
-case ":$PATH:" in *":$PNPM_HOME/bin:"*) ;; *) export PATH="$PNPM_HOME/bin:$PATH" ;; esac
-# pnpm end
+command -v pnpm >/dev/null 2>&1 || echo "you need to install pnpm - https://pnpm.io/installation"
+[ -n "$JAVA_HOME" ] || echo "you need to install zulu@17 - brew install --cask zulu@17"
+[ -n "$ANDROID_HOME" ] || echo "you need to install android-commandlinetools - brew install --cask android-commandlinetools"
+command -v agy >/dev/null 2>&1 || echo "you need to install agy - brew install --cask antigravity-cli"
+command -v agy-ide >/dev/null 2>&1 || echo "you need to install agy-ide - brew install --cask antigravity-ide"

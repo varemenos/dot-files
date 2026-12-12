@@ -5,7 +5,7 @@ if [ "${1}" == "--load" ]; then
   __SYSTEM_TYPE=$(uname -s)
 
   export __WSL_MODE
-  if grep -qi Microsoft /proc/version; then
+  if [ -f /proc/version ] && grep -qi Microsoft /proc/version; then
     __WSL_MODE=true
   else
     __WSL_MODE=false
@@ -61,7 +61,7 @@ elif [ "${1}" == "--unload" ]; then
   # but regardless, this can possibly be used in the future as a hook of some
   # sort of a "lifecycle event"
   unset -f __log_error __log_debug __log_info __load_module __load_modules
-  unset -f __SYSTEM_TYPE __WSL_MODE __modules_path
+  unset -v __SYSTEM_TYPE __WSL_MODE __modules_path
 else
   tput bold
   tput setaf 9 # for red

@@ -8,7 +8,7 @@
 [core]
 	editor = nano
 	autocrlf = false # disable autocrlf mode
-	excludesfile = /Users/kakoulidis/.gitignore_global
+	excludesfile = ~/.gitignore_global
 	pager = delta
 
 [diff]
@@ -54,9 +54,6 @@
 
 [merge]
   conflictstyle = diff3
-
-[commit]
-	template = /Users/kakoulidis/.stCommitMsg
 
 
 [alias]
