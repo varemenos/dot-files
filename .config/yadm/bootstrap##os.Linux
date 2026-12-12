@@ -1,0 +1,11 @@
+#!/bin/bash
+
+chmod 700 ~/.cache ~/.config
+
+. "$(dirname "${BASH_SOURCE[0]}")"/bootstrap_utils --load
+
+__load_module apt
+__load_module dependencies
+__load_module fnm
+
+. "$(dirname "${BASH_SOURCE[0]}")"/bootstrap_utils --unload
