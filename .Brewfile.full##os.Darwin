@@ -1,0 +1,6 @@
+# Optional / personal macOS apps (interactively selectable during yadm bootstrap)
+cask "discord" # Chat & voice
+cask "figma" # UI design tool
+cask "iina" # Native macOS media player
+cask "notion" # Notes & workspace
+cask "stremio" # Media streaming center
