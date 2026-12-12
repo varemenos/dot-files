@@ -132,25 +132,37 @@ if status is-interactive
 
   test -e {$HOME}/.iterm2_shell_integration.fish ; and source {$HOME}/.iterm2_shell_integration.fish
 
-  # ssh-agent: macOS uses launchd + Keychain; Linux/WSL reuses or starts one agent if none is active
-  if test (uname) = Darwin
-    if not ssh-add -l >/dev/null 2>&1
-      ssh-add --apple-use-keychain 2>/dev/null
+  # WSL: delegate interactive ssh/ssh-add to Windows ssh.exe (1Password for Windows)
+  if set -q WSL_DISTRO_NAME; and command -q ssh.exe
+    function ssh -w ssh
+      ssh.exe $argv
     end
-  else if test (uname) = Linux
-    set -l ssh_env "$HOME/.ssh/agent.env"
-    ssh-add -l >/dev/null 2>&1
-    if test $status -eq 2
-      if test -f "$ssh_env"
-        source "$ssh_env" >/dev/null 2>&1
+    function ssh-add -w ssh-add
+      ssh-add.exe $argv
+    end
+  end
+
+  # ssh-agent: skip if 1Password SSH agent (socket or WSL ssh.exe) is active; otherwise use macOS launchd or start one Linux agent
+  if not test -S "$HOME/.1password/agent.sock"; and not begin; set -q WSL_DISTRO_NAME; and command -q ssh.exe; end
+    if test (uname) = Darwin
+      if not ssh-add -l >/dev/null 2>&1
+        ssh-add --apple-use-keychain 2>/dev/null
       end
+    else if test (uname) = Linux
+      set -l ssh_env "$HOME/.ssh/agent.env"
       ssh-add -l >/dev/null 2>&1
       if test $status -eq 2
-        mkdir -p "$HOME/.ssh"
-        chmod 700 "$HOME/.ssh"
-        ssh-agent -c | sed 's/^echo/#echo/' > "$ssh_env"
-        chmod 600 "$ssh_env"
-        source "$ssh_env" >/dev/null 2>&1
+        if test -f "$ssh_env"
+          source "$ssh_env" >/dev/null 2>&1
+        end
+        ssh-add -l >/dev/null 2>&1
+        if test $status -eq 2
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          ssh-agent -c | sed 's/^echo/#echo/' > "$ssh_env"
+          chmod 600 "$ssh_env"
+          source "$ssh_env" >/dev/null 2>&1
+        end
       end
     end
   end

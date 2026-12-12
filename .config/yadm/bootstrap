@@ -6,6 +6,7 @@ chmod 700 ~/.cache ~/.config
 
 __load_module xcode
 __load_module brew
+__load_module ssh_agent
 __load_module decrypt_secrets
 __load_module dependencies
 __load_module macos

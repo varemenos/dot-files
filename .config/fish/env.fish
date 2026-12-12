@@ -28,4 +28,9 @@ if test -d /opt/homebrew/share/android-commandlinetools
   end
 end
 
+# WSL: delegate Git SSH to Windows ssh.exe (uses 1Password for Windows + Windows Hello)
+if set -q WSL_DISTRO_NAME; and command -q ssh.exe
+  set -gx GIT_SSH_COMMAND ssh.exe
+end
+
 

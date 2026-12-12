@@ -56,5 +56,9 @@ case $- in
       command -v agy >/dev/null 2>&1 || echo "you need to install agy - brew install --cask antigravity-cli"
       command -v agy-ide >/dev/null 2>&1 || echo "you need to install agy-ide - brew install --cask antigravity-ide"
     fi
+    if [ -n "${WSL_DISTRO_NAME:-}" ] && command -v ssh.exe >/dev/null 2>&1; then
+      alias ssh='ssh.exe'
+      alias ssh-add='ssh-add.exe'
+    fi
     ;;
 esac

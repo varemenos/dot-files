@@ -1,0 +1,10 @@
+# 1Password SSH Agent key order (first match wins).
+# Prefer the new Ed25519 key; fall back to legacy RSA 2048 until all hosts are migrated.
+
+[[ssh-keys]]
+item = "Main key (Ed25519)"
+vault = "Personal"
+
+[[ssh-keys]]
+item = "Main key (legacy RSA 2048)"
+vault = "Personal"

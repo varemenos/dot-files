@@ -45,3 +45,8 @@ fi
 if [ -d "$HOME/.local/bin" ]; then
   case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
 fi
+
+# WSL: delegate Git SSH to Windows ssh.exe (uses 1Password for Windows + Windows Hello)
+if [ -n "${WSL_DISTRO_NAME:-}" ] && command -v ssh.exe >/dev/null 2>&1; then
+  export GIT_SSH_COMMAND="ssh.exe"
+fi
