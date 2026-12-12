@@ -167,6 +167,12 @@ if status is-interactive
     end
   end
 
+  if command -q zoxide
+    zoxide init fish | source
+  else
+    echo "you need to install zoxide - https://github.com/ajeetdsouza/zoxide"
+  end
+
   # starship
   # !!!!!
   # must be at the end of the file

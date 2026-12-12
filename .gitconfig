@@ -53,7 +53,10 @@
 	ff = only
 
 [merge]
-  conflictstyle = diff3
+  conflictstyle = zdiff3
+
+[branch]
+	sort = -committerdate
 
 
 [alias]

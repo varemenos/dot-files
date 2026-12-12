@@ -50,6 +50,11 @@ case $- in
   *i*)
     command -v fnm >/dev/null 2>&1 || echo "you need to install fnm - https://github.com/Schniz/fnm?tab=readme-ov-file#installation"
     command -v pnpm >/dev/null 2>&1 || echo "you need to install pnpm - https://pnpm.io/installation"
+    if command -v zoxide >/dev/null 2>&1; then
+      eval "$(zoxide init bash)"
+    else
+      echo "you need to install zoxide - https://github.com/ajeetdsouza/zoxide"
+    fi
     if [ "$(uname -s)" = "Darwin" ]; then
       [ -n "$JAVA_HOME" ] || echo "you need to install zulu@17 - brew install --cask zulu@17"
       [ -n "$ANDROID_HOME" ] || echo "you need to install android-commandlinetools - brew install --cask android-commandlinetools"

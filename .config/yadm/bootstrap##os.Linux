@@ -5,6 +5,8 @@ chmod 700 ~/.cache ~/.config
 . "$(dirname "${BASH_SOURCE[0]}")"/bootstrap_utils --load
 
 __load_module apt
+__load_module linux_tools
+__load_module ssh_agent
 __load_module dependencies
 __load_module fnm
 
