@@ -1,9 +1,14 @@
 # Environment (runs for both interactive and non-interactive fish sessions)
 source ~/.config/fish/env.fish
 
-# pnpm
+# pnpm (macOS: ~/Library/pnpm, Linux/WSL: ${XDG_DATA_HOME:-~/.local/share}/pnpm)
+set -l _pnpm_linux (set -q XDG_DATA_HOME; and echo "$XDG_DATA_HOME/pnpm"; or echo "$HOME/.local/share/pnpm")
 if test -d "$HOME/Library/pnpm"
   set -gx PNPM_HOME "$HOME/Library/pnpm"
+else if test -d "$_pnpm_linux"
+  set -gx PNPM_HOME "$_pnpm_linux"
+end
+if set -q PNPM_HOME
   fish_add_path $PNPM_HOME
   if test -d "$PNPM_HOME/bin"
     fish_add_path $PNPM_HOME/bin
@@ -65,8 +70,21 @@ if status is-interactive
     function cat -w bat
       bat $argv
     end
+  else if command -q batcat
+    function bat -w batcat
+      batcat $argv
+    end
+    function cat -w batcat
+      batcat $argv
+    end
   else
     echo "you need to install bat - https://github.com/sharkdp/bat#installation"
+  end
+
+  if not command -q fd; and command -q fdfind
+    function fd -w fdfind
+      fdfind $argv
+    end
   end
 
   if ! command -q fzf
@@ -94,27 +112,47 @@ if status is-interactive
     echo "you need to install pnpm - https://pnpm.io/installation"
   end
 
-  if not set -q JAVA_HOME
-    echo "you need to install zulu@17 - brew install --cask zulu@17"
-  end
+  if test (uname) = Darwin
+    if not set -q JAVA_HOME
+      echo "you need to install zulu@17 - brew install --cask zulu@17"
+    end
 
-  if not set -q ANDROID_HOME
-    echo "you need to install android-commandlinetools - brew install --cask android-commandlinetools"
-  end
+    if not set -q ANDROID_HOME
+      echo "you need to install android-commandlinetools - brew install --cask android-commandlinetools"
+    end
 
-  if not command -q agy
-    echo "you need to install agy - brew install --cask antigravity-cli"
-  end
+    if not command -q agy
+      echo "you need to install agy - brew install --cask antigravity-cli"
+    end
 
-  if not command -q agy-ide
-    echo "you need to install agy-ide - brew install --cask antigravity-ide"
+    if not command -q agy-ide
+      echo "you need to install agy-ide - brew install --cask antigravity-ide"
+    end
   end
 
   test -e {$HOME}/.iterm2_shell_integration.fish ; and source {$HOME}/.iterm2_shell_integration.fish
 
-  # ssh-agent from macOS keychain (loads once, instant on every subsequent tab)
-  if test (uname) = Darwin; and not ssh-add -l >/dev/null 2>&1
-    ssh-add --apple-use-keychain 2>/dev/null
+  # ssh-agent: macOS uses launchd + Keychain; Linux/WSL reuses or starts one agent if none is active
+  if test (uname) = Darwin
+    if not ssh-add -l >/dev/null 2>&1
+      ssh-add --apple-use-keychain 2>/dev/null
+    end
+  else if test (uname) = Linux
+    set -l ssh_env "$HOME/.ssh/agent.env"
+    ssh-add -l >/dev/null 2>&1
+    if test $status -eq 2
+      if test -f "$ssh_env"
+        source "$ssh_env" >/dev/null 2>&1
+      end
+      ssh-add -l >/dev/null 2>&1
+      if test $status -eq 2
+        mkdir -p "$HOME/.ssh"
+        chmod 700 "$HOME/.ssh"
+        ssh-agent -c | sed 's/^echo/#echo/' > "$ssh_env"
+        chmod 600 "$ssh_env"
+        source "$ssh_env" >/dev/null 2>&1
+      end
+    end
   end
 
   # starship

@@ -9,6 +9,8 @@ test -t 0; and set -gx GPG_TTY (tty)
 
 if test -d /opt/homebrew/bin
   fish_add_path /opt/homebrew/bin
+else if test -d /home/linuxbrew/.linuxbrew/bin
+  fish_add_path /home/linuxbrew/.linuxbrew/bin
 end
 
 # java & android dev

@@ -9,7 +9,9 @@ else
 fi
 
 command -v pnpm >/dev/null 2>&1 || echo "you need to install pnpm - https://pnpm.io/installation"
-[ -n "$JAVA_HOME" ] || echo "you need to install zulu@17 - brew install --cask zulu@17"
-[ -n "$ANDROID_HOME" ] || echo "you need to install android-commandlinetools - brew install --cask android-commandlinetools"
-command -v agy >/dev/null 2>&1 || echo "you need to install agy - brew install --cask antigravity-cli"
-command -v agy-ide >/dev/null 2>&1 || echo "you need to install agy-ide - brew install --cask antigravity-ide"
+if [ "$(uname -s)" = "Darwin" ]; then
+  [ -n "$JAVA_HOME" ] || echo "you need to install zulu@17 - brew install --cask zulu@17"
+  [ -n "$ANDROID_HOME" ] || echo "you need to install android-commandlinetools - brew install --cask android-commandlinetools"
+  command -v agy >/dev/null 2>&1 || echo "you need to install agy - brew install --cask antigravity-cli"
+  command -v agy-ide >/dev/null 2>&1 || echo "you need to install agy-ide - brew install --cask antigravity-ide"
+fi
